@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quran Academy CRM</title>
+    <!-- Bootstrap RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts (Cairo) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.4);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+        body {
+            /* خلفية متدرجة لإبراز تأثير الزجاج */
+            background: linear-gradient(135deg, #004d40 0%, #009688 50%, #e0f2f1 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            font-family: 'Cairo', sans-serif;
+        }
+        .sidebar {
+            min-height: 100vh;
+            /* Dark Glass Sidebar */
+            background: rgba(0, 77, 64, 0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        }
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 5px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            color: #fff;
+            background-color: rgba(255,255,255,0.2);
+            transform: translateX(-5px);
+        }
+        .card-stat {
+            border: none;
+            border-radius: 15px;
+            /* Glassmorphism Style */
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .card-stat:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 14px 28px rgba(0,0,0,0.1), 0 10px 10px rgba(0,0,0,0.08);
+        }
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 1.5rem;
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1); /* تأثير غائر للأيقونة */
+        }
+        .top-navbar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            border-radius: 15px;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+        }
+        .table thead th {
+            background-color: rgba(0, 105, 92, 0.1);
+            color: #00695c;
+            border-bottom: none;
+            font-weight: 700;
+        }
+        .avatar-circle { width: 40px; height: 40px; background-color: #00695c; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        
+        /* تأثير الإشعار الضوئي (Glow Animation) */
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7); transform: scale(1); }
+            70% { box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); transform: scale(1.1); }
+            100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); transform: scale(1); }
+        }
+        .notification-light {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 10px;
+            height: 10px;
+            background-color: #dc3545;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            animation: pulse-glow 2s infinite;
+        }
+        /* أزرار 3D */
+        .btn {
+            box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
+            transition: all 0.15s ease;
+        }
+        .btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        /* تحسين حقول الإدخال لتناسب الزجاج */
+        .form-control, .input-group-text {
+            background: rgba(255, 255, 255, 0.5) !important;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse p-3">
+            <a href="#" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+                <i class="fas fa-quran fa-2x me-2"></i>
+                <span class="fs-5 fw-bold me-2">Quran Academy</span>
+            </a>
+            <hr>
+            <ul class="nav nav-pills flex-column mb-auto">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" aria-current="page">
+                        <i class="fas fa-home ms-2"></i>
+                        الرئيسية
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-user-graduate ms-2"></i>
+                        الطلاب
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-chalkboard-teacher ms-2"></i>
+                        المعلمون
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-layer-group ms-2"></i>
+                        الحلقات
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-money-bill-wave ms-2"></i>
+                        الاشتراكات
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+            <!-- Top Navbar -->
+            <div class="d-flex justify-content-between align-items-center pt-3 pb-2 mb-3 top-navbar">
+                <div class="d-flex align-items-center">
+                    <h4 class="mb-0 fw-bold text-secondary">لوحة التحكم</h4>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="input-group d-none d-md-flex">
+                        <span class="input-group-text bg-light border-0"><i class="fas fa-search text-muted"></i></span>
+                        <input type="text" class="form-control bg-light border-0" placeholder="بحث سريع...">
+                    </div>
+                    <button class="btn btn-light position-relative rounded-circle">
+                        <i class="fas fa-bell text-secondary"></i>
+                        <span class="notification-light translate-middle"></span>
+                    </button>
+                    <div class="avatar-circle">A</div>
+                </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <div class="card card-stat p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted">إجمالي الطلاب</h6>
+                                <h3>1,250</h3>
+                            </div>
+                            <div class="icon-box bg-primary bg-opacity-10 text-primary">
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card card-stat p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted">عدد المحفظين</h6>
+                                <h3>45</h3>
+                            </div>
+                            <div class="icon-box bg-success bg-opacity-10 text-success">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card card-stat p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted">عدد الحلقات</h6>
+                                <h3>32</h3>
+                            </div>
+                            <div class="icon-box bg-warning bg-opacity-10 text-warning">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card card-stat p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted">الطلاب المتغيبين اليوم</h6>
+                                <h3>12</h3>
+                            </div>
+                            <div class="icon-box bg-danger bg-opacity-10 text-danger">
+                                <i class="fas fa-user-times"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card card-stat p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted">نسبة الحفظ العامة</h6>
+                                <h3>85%</h3>
+                            </div>
+                            <div class="icon-box bg-info bg-opacity-10 text-info">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance & Progress Section -->
+            <div class="row mb-4">
+                <div class="col-md-8">
+                    <div class="card card-stat p-4 h-100">
+                        <h5 class="mb-3">نسبة تقدم المستويات</h5>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>مستوى جزء عم</span>
+                                <span class="fw-bold">75%</span>
+                            </div>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>مستوى تبارك</span>
+                                <span class="fw-bold">60%</span>
+                            </div>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar bg-info" role="progressbar" style="width: 60%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-stat p-4 h-100 text-center d-flex flex-column justify-content-center">
+                        <h5 class="text-muted mb-2">نسبة النجاح العامة</h5>
+                        <div class="display-4 fw-bold text-success mb-2">92%</div>
+                        <p class="text-muted small mb-0">مقارنة بالشهر الماضي <span class="text-success fw-bold"><i class="fas fa-arrow-up"></i> 5%</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Registrations Table -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="fw-bold">إدارة الطلاب</h4>
+                <button class="btn btn-success"><i class="fas fa-plus ms-2"></i>إضافة طالب جديد</button>
+            </div>
+            <div class="table-responsive rounded p-4 card-stat">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">الاسم</th>
+                            <th scope="col">العمر</th>
+                            <th scope="col">المستوى</th>
+                            <th scope="col">رقم ولي الأمر</th>
+                            <th scope="col">حالة الطالب</th>
+                            <th scope="col">نسبة التقدم</th>
+                            <th scope="col" style="min-width: 180px;">تسجيل الحضور</th>
+                            <th scope="col">إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>101</td>
+                            <td>أحمد محمد</td>
+                            <td>12 سنة</td>
+                            <td>حفظ القرآن كاملاً</td>
+                            <td>01012345678</td>
+                            <td><span class="badge bg-success">نشط</span></td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="progress flex-grow-1 me-2" style="height: 8px;">
+                                        <div class="progress-bar bg-success" style="width: 85%"></div>
+                                    </div>
+                                    <span class="small fw-bold">85%</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex flex-column">
+                                    <div class="btn-group btn-group-sm mb-1" role="group">
+                                        <input type="radio" class="btn-check" name="att101" id="p101" autocomplete="off">
+                                        <label class="btn btn-outline-success" for="p101">حاضر</label>
+                                        <input type="radio" class="btn-check" name="att101" id="a101" autocomplete="off">
+                                        <label class="btn btn-outline-danger" for="a101">غائب</label>
+                                    </div>
+                                    <input type="text" class="form-control form-control-sm" placeholder="سبب الغياب...">
+                                </div>
+                            </td>
+                            <td><button class="btn btn-sm btn-light"><i class="fas fa-ellipsis-h"></i></button></td>
+                        </tr>
+                        <tr>
+                            <td>102</td>
+                            <td>فاطمة علي</td>
+                            <td>8 سنوات</td>
+                            <td>جزء عم</td>
+                            <td>01123456789</td>
+                            <td><span class="badge bg-danger">متوقف</span></td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="progress flex-grow-1 me-2" style="height: 8px;">
+                                        <div class="progress-bar bg-danger" style="width: 20%"></div>
+                                    </div>
+                                    <span class="small fw-bold">20%</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex flex-column">
+                                    <div class="btn-group btn-group-sm mb-1" role="group">
+                                        <input type="radio" class="btn-check" name="att102" id="p102" autocomplete="off">
+                                        <label class="btn btn-outline-success" for="p102">حاضر</label>
+                                        <input type="radio" class="btn-check" name="att102" id="a102" autocomplete="off">
+                                        <label class="btn btn-outline-danger" for="a102">غائب</label>
+                                    </div>
+                                    <input type="text" class="form-control form-control-sm" placeholder="سبب الغياب...">
+                                </div>
+                            </td>
+                            <td><button class="btn btn-sm btn-light"><i class="fas fa-ellipsis-h"></i></button></td>
+                        </tr>
+                        <tr>
+                            <td>103</td>
+                            <td>عمر يوسف</td>
+                            <td>10 سنوات</td>
+                            <td>تبارك</td>
+                            <td>01234567890</td>
+                            <td><span class="badge bg-success">نشط</span></td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="progress flex-grow-1 me-2" style="height: 8px;">
+                                        <div class="progress-bar bg-info" style="width: 45%"></div>
+                                    </div>
+                                    <span class="small fw-bold">45%</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex flex-column">
+                                    <div class="btn-group btn-group-sm mb-1" role="group">
+                                        <input type="radio" class="btn-check" name="att103" id="p103" autocomplete="off">
+                                        <label class="btn btn-outline-success" for="p103">حاضر</label>
+                                        <input type="radio" class="btn-check" name="att103" id="a103" autocomplete="off">
+                                        <label class="btn btn-outline-danger" for="a103">غائب</label>
+                                    </div>
+                                    <input type="text" class="form-control form-control-sm" placeholder="سبب الغياب...">
+                                </div>
+                            </td>
+                            <td><button class="btn btn-sm btn-light"><i class="fas fa-ellipsis-h"></i></button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Class Schedule & Follow-up -->
+            <div class="d-flex justify-content-between align-items-center mb-3 mt-5">
+                <h4 class="fw-bold">جدول الحصص والمتابعة</h4>
+                <button class="btn btn-info text-white shadow-sm"><i class="fas fa-calendar-plus ms-2"></i>إضافة حصة</button>
+            </div>
+            <div class="table-responsive rounded p-4 card-stat mb-5">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col">اليوم</th>
+                            <th scope="col">التوقيت</th>
+                            <th scope="col">اسم الحلقة</th>
+                            <th scope="col">المحفظ</th>
+                            <th scope="col">حالة الحصة</th>
+                            <th scope="col">المتابعة</th>
+                            <th scope="col">إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>الأحد</td>
+                            <td>04:00 م - 06:00 م</td>
+                            <td>حلقة أبو بكر الصديق</td>
+                            <td>الشيخ محمد</td>
+                            <td><span class="badge bg-success">تمت</span></td>
+                            <td>تم مراجعة سورة البقرة (الآيات 1-50)</td>
+                            <td><button class="btn btn-sm btn-light"><i class="fas fa-eye"></i></button></td>
+                        </tr>
+                        <tr>
+                            <td>الاثنين</td>
+                            <td>05:00 م - 07:00 م</td>
+                            <td>حلقة عمر بن الخطاب</td>
+                            <td>الشيخ أحمد</td>
+                            <td><span class="badge bg-primary">قادمة</span></td>
+                            <td>-</td>
+                            <td><button class="btn btn-sm btn-light"><i class="fas fa-edit"></i></button></td>
+                        </tr>
+                        <tr>
+                            <td>الثلاثاء</td>
+                            <td>03:30 م - 05:30 م</td>
+                            <td>حلقة عثمان بن عفان</td>
+                            <td>الشيخ محمود</td>
+                            <td><span class="badge bg-danger">ملغاة</span></td>
+                            <td>اعتذار المعلم لظرف طارئ</td>
+                            <td><button class="btn btn-sm btn-light"><i class="fas fa-info-circle"></i></button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Subscriptions Management -->
+            <div class="d-flex justify-content-between align-items-center mb-3 mt-5">
+                <h4 class="fw-bold">إدارة الاشتراكات</h4>
+                <button class="btn btn-primary shadow-sm"><i class="fas fa-file-invoice-dollar ms-2"></i>إضافة اشتراك</button>
+            </div>
+            <div class="table-responsive rounded p-4 card-stat mb-5">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">اسم الطالب</th>
+                            <th scope="col">نوع الاشتراك</th>
+                            <th scope="col">التفاصيل</th>
+                            <th scope="col">المدة</th>
+                            <th scope="col">المبلغ</th>
+                            <th scope="col">حالة الدفع</th>
+                            <th scope="col">حالة الاشتراك</th>
+                            <th scope="col">إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>أحمد محمد</td>
+                            <td><span class="badge bg-primary">أساسي</span></td>
+                            <td>3 أيام أسبوعياً</td>
+                            <td>شهر</td>
+                            <td>300 ج.م</td>
+                            <td><span class="badge bg-success">تم الدفع</span></td>
+                            <td><span class="badge bg-success"><i class="fas fa-check-circle me-1"></i>ساري</span></td>
+                            <td><button class="btn btn-sm btn-light"><i class="fas fa-print"></i></button></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>عمر يوسف</td>
+                            <td><span class="badge bg-info">متوسط</span></td>
+                            <td>5 أيام أسبوعياً</td>
+                            <td>3 شهور</td>
+                            <td>1200 ج.م</td>
+                            <td><span class="badge bg-warning text-dark">قيد الانتظار</span></td>
+                            <td><span class="badge bg-danger"><i class="fas fa-hand-holding-usd me-1"></i>متأخر عن الدفع</span></td>
+                            <td><button class="btn btn-sm btn-light"><i class="fas fa-print"></i></button></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>يوسف أحمد</td>
+                            <td><span class="badge bg-warning text-dark">مكثف</span></td>
+                            <td>يومياً</td>
+                            <td>شهر</td>
+                            <td>500 ج.م</td>
+                            <td><span class="badge bg-success">تم الدفع</span></td>
+                            <td><span class="badge bg-warning text-dark"><i class="fas fa-hourglass-half me-1"></i>قارب على الانتهاء</span><div class="small text-muted mt-1" style="font-size: 0.75rem;">باقي 3 أيام</div></td>
+                            <td><button class="btn btn-sm btn-light"><i class="fas fa-print"></i></button></td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>مريم إبراهيم</td>
+                            <td><span class="badge bg-dark">فردي</span></td>
+                            <td>محفظ خاص</td>
+                            <td>شهر</td>
+                            <td>1000 ج.م</td>
+                            <td><span class="badge bg-danger">متأخر</span></td>
+                            <td><span class="badge bg-secondary"><i class="fas fa-times-circle me-1"></i>منتهي</span></td>
+                            <td><button class="btn btn-sm btn-light"><i class="fas fa-print"></i></button></td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>فاطمة علي</td>
+                            <td><span class="badge bg-secondary">مجاني</span></td>
+                            <td>تجريبي</td>
+                            <td>أسبوع</td>
+                            <td>0 ج.م</td>
+                            <td><span class="badge bg-success">مجاني</span></td>
+                            <td><span class="badge bg-success"><i class="fas fa-check-circle me-1"></i>ساري</span></td>
+                            <td><button class="btn btn-sm btn-light"><i class="fas fa-print"></i></button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Payments Record -->
+            <div class="d-flex justify-content-between align-items-center mb-3 mt-5">
+                <h4 class="fw-bold">سجل المدفوعات</h4>
+                <button class="btn btn-success shadow-sm"><i class="fas fa-plus ms-2"></i>تسجيل دفعة</button>
+            </div>
+            <div class="table-responsive rounded p-4 card-stat mb-5">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">اسم الطالب</th>
+                            <th scope="col">المبلغ</th>
+                            <th scope="col">التاريخ</th>
+                            <th scope="col">ملاحظة</th>
+                            <th scope="col">إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>أحمد محمد</td>
+                            <td>300 ج.م</td>
+                            <td>2023-10-25</td>
+                            <td>تجديد اشتراك شهري</td>
+                            <td><button class="btn btn-sm btn-light"><i class="fas fa-file-invoice"></i></button></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>يوسف أحمد</td>
+                            <td>500 ج.م</td>
+                            <td>2023-10-24</td>
+                            <td>دفعة مقدمة - مكثف</td>
+                            <td><button class="btn btn-sm btn-light"><i class="fas fa-file-invoice"></i></button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- Toast Notification Container -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header">
+      <strong class="me-auto text-primary"><i class="fas fa-bell me-2"></i>نشاط جديد</strong>
+      <small>الآن</small>
+      <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body">
+      تم تسجيل حضور الطالب <strong>أحمد محمد</strong> بنجاح.
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // تشغيل الإشعار تلقائياً للتجربة
+    document.addEventListener('DOMContentLoaded', function () {
+        const toastLiveExample = document.getElementById('liveToast')
+        const toast = new bootstrap.Toast(toastLiveExample)
+        setTimeout(() => toast.show(), 2000); // يظهر الإشعار بعد ثانيتين
+    });
+</script>
+</body>
+</html>
